@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Management</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+</head>
+
+<body>
+    <div class="container2">
+        <header>
+            <h1>Task Management System</h1>
+        </header>
+        <nav>
+            <button class="task active" data-task="today">Today</button>
+            <button class="task" data-task="pending">Pending</button>
+            <button class="task" data-task="Overdue">Overdue</button>
+            <button class="task" data-task="Completed">Completed</button>
+        </nav>
+
+        <main>
+            <div class="add_task">
+                <button data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                    <i class="fa fa-plus"></i> Add Task
+                </button>
+            </div>
+
+            <section>
+                <div id="parentCard" class="card">
+                  
+
+                    
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for adding new task -->
+    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">
+                        Task Details
+                    </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label for="title">Title</label>
+                            <input type="text" id="title" class="form-control" />
+                            <div id="title_error" class="error"></div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="priority">Priority</label>
+                            <select id="priority" class="form-control">
+                                <option value="">--Select--</option>
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                                <option value="SOS">SOS</option>
+                            </select>
+                            <div id="priority_error" class="error"></div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="deadline">Deadline</label>
+                            <input id="deadline" type="datetime-local" class="form-control" />
+                            <div id="deadline_error" class="error"></div>
+                        </div>
+
+                        <div class="col-sm-12">
+                            <label for="comment">Comment</label>
+                            <textarea id="comment" rows="5" class="form-control"></textarea>
+                            <div id="comment_error" class="error"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Close
+                    </button>
+                    <button type="button" id="addTaskBtn" class="btn btn-primary">
+                        Add Task
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal For Updating a Task -->
+     <div class="modal fade" id="updateTaskModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="updateTaskModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="updateTaskModalLabel">
+                        Task Details
+                    </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label for="title_update">Title</label>
+                            <input type="text" id="title_update" class="form-control" />
+                            <input type="hidden" id="id_update" class="form-control" />
+                            <div id="title_update_error" class="error"></div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="priority_update">Priority</label>
+                            <select id="priority_update" class="form-control">
+                                <option value="">--Select--</option>
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                                <option value="SOS">SOS</option>
+                            </select>
+                            <div id="priority_update_error" class="error"></div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="deadline_update">Deadline</label>
+                            <input id="deadline_update" type="datetime-local" class="form-control" />
+                            <div id="deadline_update_error" class="error"></div>
+                        </div>
+
+                        <div class="col-sm-12">
+                            <label for="comment_update">Comment</label>
+                            <textarea id="comment_update" rows="5" class="form-control"></textarea>
+                            <div id="comment_update_error" class="error"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Close
+                    </button>
+                    <button type="button" id="updateTaskBtn" class="btn btn-primary">
+                        Add Task
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
